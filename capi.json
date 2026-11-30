@@ -1,0 +1,21 @@
+{
+  "taglie": [
+    { "sigla": "4XS", "num": 38 },
+    { "sigla": "XXXS", "num": 40 },
+    { "sigla": "XXS", "num": 42 },
+    { "sigla": "XS", "num": 44 },
+    { "sigla": "S", "num": 46 },
+    { "sigla": "M", "num": 48 },
+    { "sigla": "L", "num": 50 },
+    { "sigla": "XL", "num": 52 },
+    { "sigla": "2XL", "num": 54 }
+  ],
+  "capi": [
+    { "codice": "BODY-PRO", "nome": "Body gara PRO", "per": "M", "max": 2, "img": "img/body-pro.jpg" },
+    { "codice": "BODY-FLUX-PRO", "nome": "Body gara FLUX PRO", "per": "F", "max": 2, "img": "img/body-flux-pro.jpg" },
+    { "codice": "TSHIRT-TECNICA", "nome": "T-shirt tecnica", "max": 1, "img": "img/tshirt-tecnica.jpg" },
+    { "codice": "ANTIVENTO", "nome": "Antivento", "max": 1, "img": "img/antivento.jpg" },
+    { "codice": "PANTALONE-TUTA", "nome": "Pantalone lungo di tuta", "max": 1, "img": "img/pantalone-tuta.jpg" },
+    { "codice": "MAGLIA-FELPATA", "nome": "Maglia felpata manica lunga", "max": 1, "img": "img/maglia-felpata.jpg" }
+  ]
+}
