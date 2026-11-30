@@ -63,7 +63,7 @@ Ordine Ruote: stessa grafica, stesso funzionamento, ma **tutto gratis** e con le
 - **Foto dei capi**: metti il file in `public/img/` (es. `body-pro.jpg`) e scrivi il percorso nel campo `img`
   del capo in `public/capi.json` (es. `"img": "img/body-pro.jpg"`). Finché `img` è vuoto la scheda mostra "Foto in arrivo".
   Le foto sono verticali, formato 4:5 (800 × 1000 pixel): con un altro formato la scheda taglia i bordi.
-  Quelle presenti vengono dal file dell'ordine al fornitore; manca solo l'antivento, che non ha ancora la bozza.
+  Quelle presenti vengono dal file dell'ordine al fornitore e dalla bozza dell'antivento.
 - **Massimo per capo**: campo `max` in `public/capi.json`.
 - **Taglie**: elenco `taglie` in `public/capi.json`. Se un capo non esiste in tutte le taglie, aggiungi al capo
   l'elenco di quelle disponibili, es. `"taglie": ["XS", "S", "M", "L"]`.
