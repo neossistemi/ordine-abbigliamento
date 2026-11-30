@@ -1,0 +1,9 @@
+{
+  "name": "ordine-abbigliamento-team-neos",
+  "private": true,
+  "type": "module",
+  "description": "Ordine abbigliamento atleti Team Neos Sistemi",
+  "dependencies": {
+    "@netlify/blobs": "^8.1.0"
+  }
+}

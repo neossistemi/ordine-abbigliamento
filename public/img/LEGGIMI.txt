@@ -1,0 +1,2 @@
+Qui vanno le foto dei capi (jpg, png o webp).
+Per ogni foto, scrivi il percorso nel campo "img" del capo in capi.json, ad esempio: "img": "img/body-pro.jpg"

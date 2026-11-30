@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Ordini Abbigliamento · Amministrazione</title>
+<link rel="icon" href="logo-blu.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;1,800&family=Barlow:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="app.css">
+<style>
+  .wrap{padding-bottom:40px}
+  .login{max-width:380px;margin:30px auto;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px;display:grid;gap:12px}
+  .login input{padding:12px 14px;border:1px solid var(--line);border-radius:var(--r)}
+  .toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+  .toolbar .actions{gap:8px;align-items:center}
+  select{padding:9px 12px;border:1px solid var(--line);border-radius:999px;background:#fff;font-weight:600}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+  .stat{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:12px 14px}
+  .stat b{display:block;font:800 italic 32px/1 var(--f-display);color:var(--navy);font-variant-numeric:tabular-nums}
+  .stat.todo b{color:var(--pink)} .stat.free b{color:var(--free)}
+  .stat span{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;font-weight:600}
+  .stat small{display:block;margin-top:2px;font-size:13px;color:var(--muted);font-weight:500}
+  .tabs{display:flex;gap:4px;flex-wrap:wrap;border-bottom:2px solid var(--line)}
+  .tabs button{border:0;background:none;padding:10px 14px;font-weight:700;color:var(--muted);border-bottom:3px solid transparent;margin-bottom:-2px;display:inline-flex;gap:6px;align-items:center}
+  .tabs button[aria-selected=true]{color:var(--navy);border-color:var(--pink)}
+  .badge{background:var(--pink);color:#fff;border-radius:999px;font-size:12px;padding:1px 8px;font-variant-numeric:tabular-nums}
+  .badge.done{background:var(--free)}
+  .tab-intro{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+  .group{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+  .group-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding:14px 16px;background:#eef2f9;border-bottom:1px solid var(--line)}
+  .group-head h3{font-size:26px;font-style:italic;font-weight:800;color:var(--navy)}
+  .order{padding:14px 16px;display:grid;gap:10px;border-top:1px solid var(--line)}
+  .order:first-child{border-top:0}
+  .order-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center}
+  .order-head h4{margin:0;font:700 19px/1.1 var(--f-display);text-transform:uppercase;color:var(--navy)}
+  .btn.ok{background:var(--free)}
+  .tbl{overflow-x:auto}
+  table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+  th,td{padding:7px 10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}
+  th{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+  td.n,th.n{text-align:right}
+  tfoot td{font-weight:700;border-bottom:0}
+  td.tg{font-weight:700;color:var(--navy);white-space:nowrap}
+  .miss{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:10px 14px}
+  .miss code{font-size:12px;color:var(--muted);word-break:break-all}
+  .confirm-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;border-radius:var(--r);padding:10px 12px}
+  .confirm-row.danger{background:#fde8e6;color:var(--danger)}
+  .confirm-row.good{background:var(--free-bg);color:var(--free)}
+  .seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:#fff}
+  .seg button{border:0;background:none;padding:8px 14px;font-weight:700;color:var(--muted)}
+  .seg button[aria-pressed=true]{background:var(--navy);color:#fff}
+  .print-head{display:none}
+  /* ---- scheda "Totale per capo" ---- */
+  .ord-top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:4px}
+  .ord-sw{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--muted);font-size:14px;cursor:pointer}
+  .ord-sw input{width:17px;height:17px;accent-color:var(--navy)}
+  .marca{margin-top:18px;break-inside:avoid}
+  .marca > h3{margin:0 0 6px;display:flex;align-items:baseline;gap:10px;color:var(--navy);font-style:italic;font-weight:800;font-size:21px}
+  .marca > h3 em{font-style:normal;font-size:13px;font-weight:600;font-family:var(--f-body,Barlow),sans-serif;color:var(--muted);text-transform:none;letter-spacing:.02em}
+  .marca table{background:#fff}
+  .marca th{border-bottom:1.5px solid var(--navy)}
+  td.q{font-weight:700;font-size:17px;color:var(--navy)}
+  td.box,th.box{width:30px}
+  .sq{display:inline-block;width:15px;height:15px;border:1.5px solid var(--muted);border-radius:3px;vertical-align:-2px}
+  tr.rtot td{border-bottom:0;border-top:1.5px solid var(--navy);font-weight:700;padding-top:7px}
+  tr.rtot td.q{font-size:18px}
+  .generale{display:flex;justify-content:space-between;align-items:baseline;gap:14px;margin-top:22px;border-top:3px solid var(--navy);padding-top:12px}
+  .generale b{font:800 italic 22px/1 var(--f-display);text-transform:uppercase;color:var(--navy)}
+  .generale .q{font:800 italic 34px/1 var(--f-display);color:var(--pink);font-variant-numeric:tabular-nums}
+  .ord-piede{margin-top:14px;font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:8px}
+  .dett{margin-top:26px}
+  .dett > h3{margin:0 0 8px;color:var(--navy);font-style:italic;font-weight:800;font-size:21px}
+  .dett table{background:#fff;font-size:14px}
+  .dett th{border-bottom:1.5px solid var(--navy)}
+  .dett td{vertical-align:top}
+  .dett td:first-child{white-space:nowrap}
+  .dett td.vuoto{color:var(--line)}
+  .toast{position:fixed;left:50%;bottom:max(20px,env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 18px;border-radius:999px;z-index:9}
+  @media print{
+    @page{size:A4;margin:14mm}
+    body{background:#fff;font-size:11pt}
+    .top,.toolbar,.stats,.tabs,.no-print,.toast,#tab-links{display:none!important}
+    .wrap{padding:0;max-width:none}
+    .print-head{display:flex;align-items:center;gap:14px;margin-bottom:10px;border-bottom:2px solid #0b2a55;padding-bottom:8px}
+    .print-head img{height:46px}
+    .print-head h2{margin:0;font-size:20pt}
+    .group{border:0;border-radius:0}
+    .group-head{background:none;padding:0 0 6px}
+    .order{padding:10px 0;break-inside:avoid}
+    .group + .group{break-before:page}
+    .chip{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    body.p-one .group:not(:has(.order.printing)),body.p-one .order:not(.printing),body.p-one .group-print-head,body.p-one .group-head{display:none!important}
+    body.p-one .order-print-head{display:flex!important}
+    body:not(.p-one) .order-print-head{display:none!important}
+    body.p-group .group:not(.printing){display:none!important}
+    body.p-totals [data-panel]{display:none!important}
+    body.p-totals #tab-totals{display:block!important}
+    .marca{break-inside:avoid}
+    .dett{break-before:page}
+    .dett table{font-size:9.5pt}
+    .dett th,.dett td{padding:5px 6px}
+    .sq{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <img src="logo-bianco.png" alt="Team Neos Sistemi">
+    <div><div class="eyebrow">Amministrazione</div><h1>Ordini abbigliamento</h1></div>
+  </div>
+</header>
+
+<main class="wrap stack">
+  <form class="login" id="login" hidden>
+    <h2>Accesso</h2>
+    <label for="pw" class="small muted">Password amministratore</label>
+    <input id="pw" type="password" autocomplete="current-password" required>
+    <div id="login-err" class="err" hidden></div>
+    <button class="btn">Entra</button>
+  </form>
+
+  <div id="app" class="stack" hidden>
+    <div class="toolbar">
+      <div class="actions">
+        <label for="filtro" class="small muted">Atleta</label>
+        <select id="filtro"></select>
+        <span class="muted small" id="updated"></span>
+      </div>
+      <div class="actions">
+        <button class="btn small ghost" id="reload">Aggiorna</button>
+        <button class="btn small" id="print-tab">Stampa questa scheda</button>
+        <button class="link" id="logout">Esci</button>
+      </div>
+    </div>
+    <div class="stats" id="stats"></div>
+    <div class="tabs" role="tablist">
+      <button role="tab" data-tab="todo" aria-selected="true">Da ordinare <span class="badge" id="b-todo">0</span></button>
+      <button role="tab" data-tab="done" aria-selected="false">Ordinati <span class="badge done" id="b-done">0</span></button>
+      <button role="tab" data-tab="totals" aria-selected="false">Totale per capo</button>
+      <button role="tab" data-tab="links" aria-selected="false">Atleti e link</button>
+    </div>
+    <section id="tab-todo" data-panel class="stack"></section>
+    <section id="tab-done" data-panel class="stack" hidden></section>
+    <section id="tab-totals" data-panel class="stack" hidden></section>
+    <section id="tab-links" data-panel class="stack" hidden></section>
+  </div>
+</main>
+
+<script src="common.js"></script>
+<script src="regole.js"></script>
+<script>
+const N = NEOS, R = REGOLE, $ = s => document.querySelector(s);
+let PW = '', DATA = { ordini: [], atleti: [] }, CAT = null, pending = null, filtro = '', totMode = 'todo', tab = 'todo', totNomi = false;
+const ss = { get(k) { try { return sessionStorage.getItem(k) || ''; } catch { return ''; } }, set(k, v) { try { sessionStorage.setItem(k, v); } catch {} }, del(k) { try { sessionStorage.removeItem(k); } catch {} } };
+const H = () => ({ 'x-admin-password': PW, 'Content-Type': 'application/json' });
+
+function toast(t) { const d = document.createElement('div'); d.className = 'toast'; d.textContent = t; document.body.append(d); setTimeout(() => d.remove(), 2200); }
+
+async function load() {
+  if (!CAT) { try { CAT = await N.json('capi.json'); } catch { CAT = { taglie: [], capi: [] }; } }
+  DATA = await N.json('/api/ordini?tutti=1', { headers: H() });
+  $('#updated').textContent = 'Aggiornato alle ' + new Date().toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' });
+  $('#filtro').innerHTML = '<option value="">Tutti</option>' + DATA.atleti.map(a => `<option value="${a.id}" ${a.id === filtro ? 'selected' : ''}>${N.esc(a.cognome)} ${N.esc(a.nome)}</option>`).join('');
+  render();
+}
+
+async function login(pw) {
+  PW = pw;
+  try { await load(); ss.set('pw', pw); $('#login').hidden = true; $('#app').hidden = false; }
+  catch (e) { $('#login').hidden = false; $('#app').hidden = true; $('#login-err').textContent = e.message; $('#login-err').hidden = !pw; ss.del('pw'); }
+}
+
+const printHead = (t, cls = '') => `<div class="print-head ${cls}"><img src="logo-blu.png" alt=""><div><div class="small muted">Team Neos Sistemi · Stagione 2026/2027</div><h2>${t}</h2></div></div>`;
+const tot = list => list.reduce((s, o) => ({ n: s.n + 1, tot: s.tot + o.totale }), { n: 0, tot: 0 });
+const giorno = iso => N.data(iso).split(',')[0];
+const tgTxt = r => r.tagliaTxt || R.etichetta(CAT, r.taglia);
+const ordiniTxt = n => `${n} ${n === 1 ? 'ordine' : 'ordini'}`;
+// "ordinati 4 di 6 capi" per un atleta
+function fattiTxt(a, ordini) {
+  const fatti = ordini.reduce((s, o) => s + o.totale, 0), previsti = R.previsti(a, CAT.capi);
+  return `capi ordinati <b>${fatti} di ${previsti}</b>`;
+}
+
+function orderHtml(o) {
+  const done = o.stato === 'ordinato';
+  const rows = o.righe.map(r => `<tr><td><b>${N.esc(r.nome)}</b></td><td class="tg">${N.esc(tgTxt(r))}</td><td class="n">${r.qta}</td></tr>`).join('');
+  let conf = '';
+  if (pending?.key === o.chiave && pending.act === 'del') conf = `<div class="confirm-row danger no-print">Eliminare l'ordine n. ${o.numero} di ${N.esc(o.nome)}? L'atleta potrà ordinare di nuovo questi capi.
+      <button class="btn small danger" data-do="del" data-key="${N.esc(o.chiave)}">Elimina</button><button class="btn small ghost" data-cancel>Annulla</button></div>`;
+  return `<article class="order" data-key="${N.esc(o.chiave)}">
+    ${printHead(`Ordine abbigliamento n. ${o.numero} – ${N.esc(o.nome)}`, 'order-print-head')}
+    <div class="order-head">
+      <div><h4>Ordine n. ${o.numero}</h4>
+        <div class="small muted">Ricevuto il ${N.data(o.inviatoIl)}${done && o.evasoIl ? ` · <span class="chip free">✓ Evaso il ${giorno(o.evasoIl)}</span>` : ''}</div></div>
+      <div class="actions no-print">
+        ${done
+          ? `<button class="btn small ghost" data-do="undo" data-key="${N.esc(o.chiave)}">Riporta in "Da ordinare"</button>`
+          : `<button class="btn small ok" data-do="evadi" data-key="${N.esc(o.chiave)}">✓ Ordine evaso</button>`}
+        <button class="btn small ghost" data-print-one="${N.esc(o.chiave)}">Stampa</button>
+        <button class="btn small ghost" data-ask-del="${N.esc(o.chiave)}">Elimina</button>
+      </div>
+    </div>
+    ${conf}
+    <div class="tbl"><table>
+      <thead><tr><th>Capo</th><th>Taglia</th><th class="n">Q.tà</th></tr></thead>
+      <tbody>${rows}</tbody>
+      <tfoot><tr><td>Totale ordine</td><td></td><td class="n">${o.totale}</td></tr></tfoot>
+    </table></div>
+    ${o.note ? `<div><b>Note:</b> ${N.esc(o.note)}</div>` : ''}
+  </article>`;
+}
+
+function groups(stato, titolo) {
+  const sel = DATA.atleti.filter(a => !filtro || a.id === filtro);
+  return sel.map(a => {
+    const tutti = DATA.ordini.filter(o => o.atleta === a.id);
+    const lista = tutti.filter(o => o.stato === stato).sort((x, y) => y.inviatoIl.localeCompare(x.inviatoIl));
+    if (!lista.length) return '';
+    const s = tot(lista);
+    return `<section class="group" data-id="${a.id}">
+      ${printHead(`${titolo} – ${N.esc(a.nome)} ${N.esc(a.cognome)}`, 'group-print-head')}
+      <div class="group-head">
+        <div><h3>${N.esc(a.nome)} ${N.esc(a.cognome)}</h3>
+          <div class="small muted">${ordiniTxt(s.n)} · ${N.capi(s.tot)} · in tutto: ${fattiTxt(a, tutti)}</div></div>
+        <button class="btn small ghost no-print" data-print-group="${stato}:${a.id}">Stampa</button>
+      </div>
+      <div>${lista.map(orderHtml).join('')}</div>
+    </section>`;
+  }).join('');
+}
+
+function render() {
+  const vis = DATA.ordini.filter(o => !filtro || o.atleta === filtro);
+  const todo = vis.filter(o => o.stato !== 'ordinato'), done = vis.filter(o => o.stato === 'ordinato');
+  const tt = tot(todo), td = tot(done), ta = tot(vis);
+  const sel = DATA.atleti.filter(a => !filtro || a.id === filtro);
+  const conOrdini = new Set(vis.map(o => o.atleta)).size;
+  $('#b-todo').textContent = tt.n; $('#b-done').textContent = td.n;
+  $('#stats').innerHTML = `
+    <div class="stat todo"><b>${tt.n}</b><span>Da ordinare</span> <small>${N.capi(tt.tot)}</small></div>
+    <div class="stat"><b>${td.n}</b><span>Ordinati</span> <small>${N.capi(td.tot)}</small></div>
+    <div class="stat"><b>${ta.tot}</b><span>Capi totali</span></div>
+    <div class="stat free"><b>${conOrdini}</b><span>Atleti che hanno ordinato</span> <small>su ${sel.length}</small></div>`;
+
+  const allConf = pending?.act === 'all'
+    ? `<div class="confirm-row good">Segnare come evasi tutti i ${tt.n} ordini da ordinare${filtro ? ' di questo atleta' : ''}?
+        <button class="btn small ok" data-do="all">Sì, tutti evasi</button><button class="btn small ghost" data-cancel>Annulla</button></div>` : '';
+  $('#tab-todo').innerHTML = tt.n
+    ? `<div class="tab-intro no-print"><span class="muted">Ordini ricevuti dagli atleti e non ancora ordinati al fornitore. Con <b>✓ Ordine evaso</b> passano in "Ordinati".</span>
+        <button class="btn small ok" data-ask-all>✓ Segna tutti come evasi</button></div>${allConf}${groups('da_ordinare', 'Ordini da ordinare')}`
+    : '<p class="muted">Nessun ordine da ordinare. 👍</p>';
+  $('#tab-done').innerHTML = td.n
+    ? `<p class="muted no-print" style="margin:0">Archivio degli ordini evasi, per atleta.</p>${groups('ordinato', 'Ordini evasi')}`
+    : '<p class="muted">Nessun ordine evaso finora.</p>';
+
+  const base = location.origin + location.pathname.replace(/admin\.html$/, '');
+  $('#tab-links').innerHTML = `
+    <p class="muted" style="margin:0">Link generale da mandare a tutti: <code>${N.esc(base)}</code> <button class="btn small ghost" data-copy="${N.esc(base)}">Copia</button></p>
+    <p class="muted small" style="margin:0">Oppure il link personale di ogni atleta, che apre direttamente la sua pagina:</p>
+    ${sel.map(a => {
+      const l = `${base}?atleta=${a.id}`, mine = DATA.ordini.filter(o => o.atleta === a.id), s = tot(mine);
+      const nt = mine.filter(o => o.stato !== 'ordinato').length;
+      const mancano = R.visibili(a, CAT.capi).filter(c => R.residuo(c, mine) > 0).map(c => c.nome);
+      return `<div class="miss"><div><b>${N.esc(a.nome)} ${N.esc(a.cognome)}</b>
+        ${s.n ? `<span class="chip incart">${ordiniTxt(s.n)}</span>` : '<span class="chip wait">nessun ordine</span>'}
+        ${nt ? `<span class="chip todo">${nt} da ordinare</span>` : ''}
+        ${s.n ? (mancano.length ? `<span class="chip wait">${s.tot} di ${R.previsti(a, CAT.capi)} capi</span>` : '<span class="chip free">✓ tutti i capi</span>') : ''}
+        ${s.n && mancano.length ? `<div class="small muted">Può ancora ordinare: ${N.esc(mancano.join(', '))}</div>` : ''}
+        <code>${N.esc(l)}</code></div>
+        <button class="btn small ghost" data-copy="${N.esc(l)}">Copia link</button></div>`;
+    }).join('')}`;
+
+  // ---- Totale per capo: quanti pezzi di ogni taglia ----
+  const base2 = totMode === 'todo' ? todo : vis, t2 = tot(base2);
+  const per = {};                       // per[codice][taglia] = quantita'
+  for (const o of base2) for (const r of o.righe) {
+    per[r.codice] ??= { nome: r.nome, tg: {} };
+    per[r.codice].tg[r.taglia] = (per[r.codice].tg[r.taglia] || 0) + r.qta;
+  }
+  // capi nell'ordine di capi.json (in coda quelli eventualmente tolti dal catalogo)
+  const codici = [...CAT.capi.map(c => c.codice).filter(c => per[c]), ...Object.keys(per).filter(c => !CAT.capi.some(x => x.codice === c))];
+  const posTg = s => { const i = CAT.taglie.findIndex(t => t.sigla === s); return i < 0 ? 99 : i; };
+  const perChi = c => ({ M: 'ragazzi', F: 'ragazze' }[(CAT.capi.find(x => x.codice === c) || {}).per] || '');
+  const righeTot = codici.reduce((n, c) => n + Object.keys(per[c].tg).length, 0);
+
+  const date = base2.map(o => o.inviatoIl).sort();
+  const periodo = date.length ? (giorno(date[0]) === giorno(date.at(-1)) ? `del ${giorno(date[0])}` : `dal ${giorno(date[0])} al ${giorno(date.at(-1))}`) : '';
+  const quanti = new Set(base2.map(o => o.atleta)).size;
+  const sommario = `${ordiniTxt(base2.length)} da ${quanti} ${quanti === 1 ? 'atleta' : 'atleti'}`;
+
+  function perCapo() {
+    return codici.map(c => {
+      const tgs = Object.keys(per[c].tg).sort((a, b) => posTg(a) - posTg(b));
+      const q = tgs.reduce((n, t) => n + per[c].tg[t], 0);
+      return `<div class="marca"><h3>${N.esc(per[c].nome)} <em>${perChi(c) ? perChi(c) + ' &middot; ' : ''}${N.capi(q)}</em></h3>
+        <div class="tbl"><table>
+          <thead><tr><th class="box"></th><th>Taglia</th><th class="n">Q.t&agrave;</th></tr></thead>
+          <tbody>${tgs.map(t => `<tr><td class="box"><span class="sq"></span></td>
+            <td class="tg">${N.esc(R.etichetta(CAT, t))}</td><td class="n q">${per[c].tg[t]}</td></tr>`).join('')}
+            <tr class="rtot"><td></td><td>Totale ${N.esc(per[c].nome)}</td><td class="n q">${q}</td></tr></tbody>
+        </table></div></div>`;
+    }).join('');
+  }
+
+  // seconda pagina: una riga per atleta, una colonna per capo, nelle celle le taglie
+  function dettaglioNomi() {
+    const chi = DATA.atleti.filter(a => base2.some(o => o.atleta === a.id));
+    const cella = (a, c) => {
+      const m = {};
+      for (const o of base2) if (o.atleta === a.id) for (const r of o.righe) if (r.codice === c) m[r.taglia] = (m[r.taglia] || 0) + r.qta;
+      const k = Object.keys(m).sort((x, y) => posTg(x) - posTg(y));
+      return k.length ? `<td class="tg">${k.map(t => `${m[t] > 1 ? m[t] + ' × ' : ''}${N.esc(R.etichetta(CAT, t))}`).join('<br>')}</td>` : '<td class="vuoto">–</td>';
+    };
+    return `<div class="dett"><h3>Chi ha ordinato cosa</h3>
+      <div class="tbl"><table>
+        <thead><tr><th>Atleta</th>${codici.map(c => `<th>${N.esc(per[c].nome)}</th>`).join('')}</tr></thead>
+        <tbody>${chi.map(a => `<tr><td><b>${N.esc(a.cognome)}</b> ${N.esc(a.nome)}</td>${codici.map(c => cella(a, c)).join('')}</tr>`).join('')}</tbody>
+      </table></div></div>`;
+  }
+
+  const titolo = (totMode === 'todo' ? 'Abbigliamento da ordinare' : 'Totale abbigliamento stagione') + (filtro && sel[0] ? ' – ' + N.esc(sel[0].nome + ' ' + sel[0].cognome) : '');
+  $('#tab-totals').innerHTML = `
+    <div class="ord-top no-print">
+      <span class="muted">${totMode === 'todo' ? 'Capi da chiedere al fornitore: somma di tutti gli ordini non evasi.' : 'Tutti i capi ordinati nella stagione.'}</span>
+      <div class="actions" style="gap:8px;align-items:center">
+        <div class="seg"><button data-tot="todo" aria-pressed="${totMode === 'todo'}">Da ordinare</button><button data-tot="all" aria-pressed="${totMode === 'all'}">Tutti gli ordini</button></div>
+        <label class="ord-sw"><input type="checkbox" id="sw-nomi" ${totNomi ? 'checked' : ''}> Stampa anche chi ha ordinato cosa</label>
+        <button class="btn small" id="stampa-ordine">Stampa l'ordine</button>
+      </div>
+    </div>
+    ${printHead(titolo)}
+    <div class="small muted no-print" style="margin:-4px 0 2px">${sommario}${periodo ? ' &middot; ' + periodo : ''}</div>
+    ${codici.length
+      ? perCapo() +
+        `<div class="generale"><b>Totale da ordinare</b><span class="q">${N.capi(t2.tot)}</span></div>
+         <p class="ord-piede">${righeTot} ${righeTot === 1 ? 'riga' : 'righe'} &middot; ${sommario}${periodo ? ' &middot; ordini ' + periodo : ''}.
+         Le caselle a sinistra servono a spuntare le righe man mano che si inseriscono nell'ordine al fornitore.</p>` +
+        (totNomi ? dettaglioNomi() : '')
+      : '<p class="muted">Nessun capo.</p>'}`;
+}
+
+async function setStato(keys, stato) {
+  for (const k of keys) await N.json('/api/ordini?ordine=' + encodeURIComponent(k), { method: 'PATCH', headers: H(), body: JSON.stringify({ stato }) });
+}
+
+function doPrint(mode, sel) {
+  document.body.classList.remove('p-one', 'p-group', 'p-totals');
+  document.querySelectorAll('.printing').forEach(e => e.classList.remove('printing'));
+  if (mode) document.body.classList.add('p-' + mode);
+  if (sel) document.querySelector(sel)?.classList.add('printing');
+  setTimeout(() => window.print(), 50);
+}
+window.addEventListener('afterprint', () => document.body.classList.remove('p-one', 'p-group', 'p-totals'));
+
+document.addEventListener('click', async e => {
+  const t = e.target.closest('button'); if (!t) return;
+  const d = t.dataset;
+  if (d.tab) {
+    tab = d.tab;
+    document.querySelectorAll('[role=tab]').forEach(b => b.setAttribute('aria-selected', b === t));
+    document.querySelectorAll('[data-panel]').forEach(p => p.hidden = p.id !== 'tab-' + tab);
+    $('#print-tab').hidden = tab === 'links';
+  }
+  if (d.tot) { totMode = d.tot; render(); }
+  if (t.id === 'stampa-ordine') doPrint('totals');
+  if (d.printOne) doPrint('one', `.order[data-key="${CSS.escape(d.printOne)}"]`);
+  if (d.printGroup) { const [st, id] = d.printGroup.split(':'); doPrint('group', `#tab-${st === 'ordinato' ? 'done' : 'todo'} .group[data-id="${CSS.escape(id)}"]`); }
+  if (d.askDel) { pending = { act: 'del', key: d.askDel }; render(); }
+  if ('askAll' in d) { pending = { act: 'all' }; render(); }
+  if ('cancel' in d) { pending = null; render(); }
+  if (d.do) {
+    t.disabled = true;
+    try {
+      if (d.do === 'del') { await N.json('/api/ordini?ordine=' + encodeURIComponent(d.key), { method: 'DELETE', headers: H() }); toast('Ordine eliminato'); }
+      if (d.do === 'evadi') { await setStato([d.key], 'ordinato'); toast('Ordine spostato in "Ordinati"'); }
+      if (d.do === 'undo') { await setStato([d.key], 'da_ordinare'); toast('Ordine riportato in "Da ordinare"'); }
+      if (d.do === 'all') {
+        const keys = DATA.ordini.filter(o => o.stato !== 'ordinato' && (!filtro || o.atleta === filtro)).map(o => o.chiave);
+        await setStato(keys, 'ordinato'); toast(`${keys.length} ordini spostati in "Ordinati"`);
+      }
+      pending = null; await load();
+    } catch (err) { toast(err.message); t.disabled = false; }
+  }
+  if (d.copy) {
+    try { await navigator.clipboard.writeText(d.copy); toast('Link copiato'); } catch { toast('Copia non riuscita: seleziona il link a mano'); }
+  }
+});
+document.addEventListener('change', e => { if (e.target.id === 'sw-nomi') { totNomi = e.target.checked; render(); } });
+$('#filtro').onchange = e => { filtro = e.target.value; pending = null; render(); };
+$('#print-tab').onclick = () => doPrint(tab === 'totals' ? 'totals' : null);
+$('#reload').onclick = () => load().then(() => toast('Aggiornato')).catch(e => toast(e.message));
+$('#logout').onclick = () => { ss.del('pw'); location.reload(); };
+$('#login').onsubmit = e => { e.preventDefault(); login($('#pw').value); };
+const saved = ss.get('pw');
+if (saved) login(saved); else $('#login').hidden = false;
+</script>
+</body>
+</html>

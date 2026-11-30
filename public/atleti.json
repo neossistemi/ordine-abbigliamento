@@ -1,0 +1,14 @@
+[
+  { "id": "falcioni", "nome": "Viola", "cognome": "Falcioni", "sesso": "F" },
+  { "id": "fava", "nome": "Diego", "cognome": "Fava", "sesso": "M" },
+  { "id": "illuminati", "nome": "Chiara", "cognome": "Illuminati", "sesso": "F" },
+  { "id": "libetti", "nome": "Julia", "cognome": "Libetti", "sesso": "F" },
+  { "id": "mori", "nome": "Alessandro", "cognome": "Mori", "sesso": "M" },
+  { "id": "panichelli", "nome": "Nicola", "cognome": "Panichelli", "sesso": "M" },
+  { "id": "pirillo", "nome": "Marzia", "cognome": "Pirillo", "sesso": "F" },
+  { "id": "ricci", "nome": "Benedetta", "cognome": "Ricci", "sesso": "F" },
+  { "id": "rosati", "nome": "Victoria", "cognome": "Rosati", "sesso": "F" },
+  { "id": "sciore", "nome": "Eva", "cognome": "Sciore", "sesso": "F" },
+  { "id": "sdrubolini", "nome": "Davide", "cognome": "Sdrubolini", "sesso": "M" },
+  { "id": "sprega", "nome": "Olivia", "cognome": "Sprega", "sesso": "F" }
+]
