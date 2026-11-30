@@ -9,7 +9,7 @@ Ordine Ruote: stessa grafica, stesso funzionamento, ma **tutto gratis** e con le
   - **Body gara**: i ragazzi vedono solo il **PRO**, le ragazze solo il **FLUX PRO**.
   - **Quantità**: body gara massimo **2**, tutti gli altri capi massimo **1**.
     Il massimo vale in tutto, sommando gli ordini: chi ha già ordinato un capo non lo può ordinare di nuovo.
-  - **Taglie doppie**: XXXS (40), XXS (42), XS (44), S (46), M (48), L (50), XL (52).
+  - **Taglie doppie**: 4XS (38), XXXS (40), XXS (42), XS (44), S (46), M (48), L (50), XL (52), 2XL (54).
   Un ordine convalidato non si modifica. In "I miei ordini" l'atleta vede lo storico e lo stato (In attesa / Ordinato).
   Link personale: `https://<tuo-sito>.netlify.app/?atleta=falcioni`
 - **Amministratore** → `https://<tuo-sito>.netlify.app/admin.html`
